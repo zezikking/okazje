@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:pepper="http://www.pepper.com/rss" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Przykładowy kanał testowy</title>
+    <item>
+      <title>Monitor 27" 144 Hz za 649 zł (zamiast 899 zł)</title>
+      <link>https://example.com/oferta/1</link>
+      <guid>test-1</guid>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate>
+      <pepper:merchant name="Sklep Testowy" price="649,00zł"/>
+      <description>&lt;img src="https://example.com/img/1.jpg"&gt; Monitor gamingowy, było 899 zł.</description>
+    </item>
+    <item>
+      <title>Słuchawki bezprzewodowe ANC 219 zł</title>
+      <link>https://example.com/oferta/2</link>
+      <guid>test-2</guid>
+      <pubDate>Tue, 01 Dec 2026 11:00:00 +0000</pubDate>
+      <description>Cena regularna 349,00 zł, teraz tylko 219 zł. Powerbank gratis.</description>
+    </item>
+    <item>
+      <title>Powerbank 20000 mAh – 129 zł (poprzednio 159 zł)</title>
+      <link>https://example.com/oferta/3</link>
+      <guid>test-3</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Kupon rabatowy bez ceny</title>
+      <link>https://example.com/oferta/4</link>
+      <guid>test-4</guid>
+    </item>
+    <item>
+      <title>Wpis z niebezpiecznym linkiem</title>
+      <link>javascript:alert(1)</link>
+      <guid>test-5</guid>
+    </item>
+  </channel>
+</rss>
