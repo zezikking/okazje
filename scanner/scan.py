@@ -104,7 +104,7 @@ def main() -> int:
             print(f"{name}: {len(rows)} wpisów, z rabatem: {with_disc}")
         except Exception as e:  # noqa: BLE001 - błąd jednego źródła nie zatrzymuje reszty
             failures += 1
-                        body = getattr(getattr(e, "response", None), "text", "")
+            body = getattr(getattr(e, "response", None), "text", "")
             msg = f"{type(e).__name__}: {e} {body}"[:600]
             print(f"{name}: BŁĄD {msg}")
             try:
