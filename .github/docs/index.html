@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Łowca okazji – oferty min. 25% taniej</title>
+<meta name="description" content="Tylko prawdziwe okazje: oferty z rabatem min. 25% względem ceny regularnej.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Logo Łowca okazji">
+        <rect width="44" height="44" rx="11" fill="#7FE0B0"/>
+        <path d="M10 20.5V12a2 2 0 0 1 2-2h8.5a2 2 0 0 1 1.4.6l11.5 11.5a2 2 0 0 1 0 2.8l-8.5 8.5a2 2 0 0 1-2.8 0L10.6 21.9a2 2 0 0 1-.6-1.4z" fill="#0C2A1D"/>
+        <circle cx="16" cy="16" r="2.4" fill="#7FE0B0"/>
+        <path d="M20 29l9-9" stroke="#7FE0B0" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="21.4" cy="21.6" r="1.6" fill="#7FE0B0"/><circle cx="27.6" cy="27.8" r="1.6" fill="#7FE0B0"/>
+      </svg>
+      <div><div class="brand-name">Łowca okazji</div><div class="brand-sub">tylko oferty min. 25% poniżej ceny regularnej</div></div>
+    </div>
+    <div class="top-actions">
+      <label for="q" class="sr">Szukaj produktu</label>
+      <input id="q" type="search" placeholder="Szukaj produktu, np. monitor 27">
+      <span id="auth-out" class="row">
+        <button class="btn-ghost" id="btn-login">Zaloguj się</button>
+        <button class="btn-white" id="btn-register">Zarejestruj się</button>
+      </span>
+      <span id="auth-in" class="row" hidden>
+        <span class="hello">Zalogowano jako <b id="nick"></b></span>
+        <button class="btn-ghost" id="btn-logout">Wyloguj</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-title">Okazje, które naprawdę są okazjami</div>
+    <svg width="220" height="160" viewBox="0 0 240 175" role="img" aria-label="Ilustracja: torba na zakupy z metką rabatu">
+      <ellipse cx="120" cy="165" rx="92" ry="8" fill="#CFDDD2"/>
+      <path d="M82 62c0-24 76-24 76 0" fill="none" stroke="#14201B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M52 62h136l10 96H42z" fill="#0B6B43"/><path d="M52 62h136l2 18H50z" fill="#0A5A39"/>
+      <g transform="translate(150 20) rotate(14)">
+        <rect width="74" height="46" rx="12" fill="#7FE0B0" stroke="#14201B" stroke-width="3"/>
+        <circle cx="12" cy="12" r="4" fill="#E6EFE8" stroke="#14201B" stroke-width="2"/>
+        <path d="M27 36l22-22" stroke="#14201B" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="31" cy="18" r="4.5" fill="none" stroke="#14201B" stroke-width="3.5"/>
+        <circle cx="47" cy="32" r="4.5" fill="none" stroke="#14201B" stroke-width="3.5"/>
+      </g>
+      <circle cx="120" cy="118" r="22" fill="#7FE0B0"/>
+      <path d="M110 128l20-20" stroke="#0C2A1D" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="111.5" cy="110.5" r="4" fill="none" stroke="#0C2A1D" stroke-width="3.2"/>
+      <circle cx="128.5" cy="125.5" r="4" fill="none" stroke="#0C2A1D" stroke-width="3.2"/>
+    </svg>
+  </section>
+
+  <div class="layout">
+    <aside class="filters">
+      <div>
+        <div class="f-head"><label for="disc">Minimalny rabat</label><span id="disc-val" class="disc-val">25%</span></div>
+        <input id="disc" type="range" min="25" max="70" step="1" value="25">
+        <div class="scale"><span>25%</span><span>50%</span><span>70%</span></div>
+      </div>
+      <div>
+        <div class="f-title">Kategoria</div>
+        <div id="cats" class="cats"></div>
+      </div>
+      <div>
+        <div class="f-title">Źródło oferty</div>
+        <div id="sources" class="sources"></div>
+      </div>
+      <div>
+        <label for="sort" class="f-title">Sortowanie</label>
+        <select id="sort">
+          <option value="discount">Największy rabat</option>
+          <option value="new">Najnowsze</option>
+          <option value="price">Najniższa cena</option>
+          <option value="votes">Najwięcej głosów społeczności</option>
+        </select>
+      </div>
+    </aside>
+
+    <section class="results">
+      <div id="count" class="count" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden></div>
+      <div id="grid" class="grid"></div>
+    </section>
+  </div>
+
+  <p class="disclaimer">Ceny pochodzą z ogłoszeń użytkowników serwisów z okazjami i mogły się zmienić. Rabat liczymy względem ceny regularnej podanej w ogłoszeniu. Przed zakupem sprawdź cenę w sklepie.</p>
+</main>
+
+<div id="modal" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="d-head"><div id="m-title" class="d-title"></div><button id="m-close" class="x" aria-label="Zamknij">×</button></div>
+    <form id="m-form" novalidate>
+      <div id="m-nick-row" class="field"><label for="m-nick">Nazwa użytkownika</label><input id="m-nick" autocomplete="username"></div>
+      <div class="field"><label for="m-mail">E-mail</label><input id="m-mail" type="email" autocomplete="email"></div>
+      <div class="field"><label for="m-pass">Hasło (min. 8 znaków)</label><input id="m-pass" type="password" autocomplete="current-password"></div>
+      <div id="m-error" class="error" role="alert" hidden></div>
+      <button class="btn-primary" id="m-submit" type="submit"></button>
+    </form>
+    <div class="switch"><span id="m-switch-text"></span> <button id="m-switch" class="link">&nbsp;</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
